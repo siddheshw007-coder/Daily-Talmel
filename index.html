@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Hisab / दैनिक हिशोब</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --primary: #1e3a5f;
+    --primary-light: #2b5282;
+    --accent: #0f766e;
+    --accent-bg: #f0fdfa;
+    --blue: #1d4ed8;
+    --blue-bg: #eff6ff;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --danger: #b91c1c;
+    --danger-bg: #fef2f2;
+    --success: #15803d;
+    --success-bg: #f0fdf4;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 12px;
+    --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+  @media (min-width: 900px) { body { padding-bottom: 32px; } }
+
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.2px; }
+  .brand span { font-size: 0.8rem; opacity: 0.85; display: block; }
+
+  .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-hdr {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-hdr:hover { background: rgba(255,255,255,0.25); }
+
+  /* Desktop Top Nav */
+  .top-nav {
+    display: none;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .top-nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 6px;
+    padding: 8px 20px;
+  }
+  .top-nav button {
+    border: none;
+    background: transparent;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .top-nav button.active {
+    background: var(--primary);
+    color: #fff;
+  }
+  @media (min-width: 900px) {
+    .top-nav { display: block; }
+    .bottom-nav { display: none !important; }
+  }
+
+  /* Mobile Bottom Nav */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    z-index: 60;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+  }
+  .bottom-nav button {
+    border: none;
+    background: none;
+    padding: 10px 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+  }
+  .bottom-nav button .ico { font-size: 1.15rem; }
+  .bottom-nav button.active { color: var(--primary); background: #f8fafc; }
+
+  main {
+    max-width: 1100px;
+    margin: 18px auto;
+    padding: 0 14px;
+  }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .badge {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .badge-blue { background: var(--blue-bg); color: var(--blue); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber); }
+  .badge-green { background: var(--success-bg); color: var(--success); }
+  .badge-red { background: var(--danger-bg); color: var(--danger); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 900px) { .grid-2 { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+  .field { margin-bottom: 11px; }
+  .field label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .field label span.mr { color: var(--muted); font-weight: 500; font-size: 0.8rem; }
+  input[type="number"], input[type="date"], input[type="text"], select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.96rem;
+    color: var(--text);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30,58,95,0.1); }
+  input[readonly] { background: #f1f5f9; font-weight: 700; color: var(--primary); }
+  .date-ddmmyyyy-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+  .date-ddmmyyyy-wrap input.date-text {
+    padding-right: 38px;
+    width: 100%;
+  }
+  .date-ddmmyyyy-wrap .date-picker-btn {
+    position: absolute;
+    right: 6px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--primary);
+    pointer-events: none;
+  }
+  .date-ddmmyyyy-wrap input.date-native {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 36px;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .row-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    margin: 10px 0;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .row-summary.highlight { background: var(--accent-bg); border-color: #99f6e4; color: var(--accent); font-size: 1.05rem; }
+  .status-box {
+    padding: 12px 14px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-top: 10px;
+    border: 1px solid var(--border);
+  }
+  .status-match { background: var(--success-bg); color: var(--success); border-color: #86efac; }
+  .status-short { background: var(--danger-bg); color: var(--danger); border-color: #fca5a5; }
+  .status-excess { background: var(--blue-bg); color: var(--blue); border-color: #93c5fd; }
+
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-light); }
+  .btn-secondary { background: #e2e8f0; color: var(--text); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; padding: 6px 10px; font-size: 0.8rem; }
+  .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
+
+  .action-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+
+  .adj-row, .cpay-row, .opay-row {
+    display: grid;
+    grid-template-columns: 115px 115px 1fr auto;
+    gap: 8px;
+    align-items: center;
+    padding: 8px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  .cpay-row, .opay-row { grid-template-columns: 130px 1fr auto; }
+  @media (max-width: 720px) {
+    .adj-row, .cpay-row, .opay-row { grid-template-columns: 1fr 1fr; }
+    .adj-row input[type="text"], .cpay-row input[type="text"], .opay-row input[type="text"] { grid-column: 1 / -1; }
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .stat-card .lbl { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+  .stat-card .val { font-size: 1.15rem; font-weight: 800; margin-top: 4px; color: var(--text); }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: end;
+    margin-bottom: 14px;
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .filter-bar .fg { min-width: 130px; flex: 1; }
+  .filter-bar label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 580px; }
+  th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #f1f5f9; font-weight: 700; color: var(--primary); font-size: 0.8rem; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:hover td { background: #f8fafc; }
+  .credit { color: var(--success); font-weight: 700; }
+  .debit { color: var(--danger); font-weight: 700; }
+
+  .toast {
+    position: fixed;
+    bottom: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; }
+
+  .section-note { font-size: 0.78rem; color: var(--muted); margin-top: -6px; margin-bottom: 10px; }
+  .muted-empty { text-align: center; padding: 26px 10px; color: var(--muted); font-size: 0.9rem; }
+
+  @media print {
+    header, .top-nav, .bottom-nav, .filter-bar, .no-print, .action-bar { display: none !important; }
+    body { background: #fff; padding: 0; }
+    .card { box-shadow: none; border: 1px solid #ccc; }
+  }
+
+  /* Drive Sync Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 480px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.22);
+    border: 1px solid var(--border);
+  }
+  .modal-box h3 { font-size: 1.05rem; color: var(--primary); margin-bottom: 6px; }
+  .modal-box p { font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
+  .sync-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #94a3b8;
+    margin-right: 4px;
+  }
+  .sync-dot.ok { background: #22c55e; }
+  .sync-dot.busy { background: #f59e0b; }
+  .sync-dot.err { background: #ef4444; }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Daily Hisab / दैनिक हिशोब</h1>
+      <span>Offline Cash &amp; Bank Reconciliation</span>
+    </div>
+    <div class="header-actions no-print">
+      <button class="btn-hdr" id="driveStatusBtn" onclick="openDriveModal()" title="Google Drive Sync Settings"><span class="sync-dot" id="syncDot"></span><span id="syncText">Drive Setup</span></button>
+      <button class="btn-hdr" onclick="syncFromDrive(true)" title="Pull latest data from Google Drive">↻ Sync</button>
+      <button class="btn-hdr" onclick="backupJSON()">⬇ Backup (.json)</button>
+      <button class="btn-hdr" onclick="document.getElementById('restoreInput').click()">⬆ Restore</button>
+      <input type="file" id="restoreInput" accept=".json,application/json" style="display:none" onchange="restoreJSON(event)">
+    </div>
+  </div>
+</header>
+
+<nav class="top-nav no-print">
+  <div class="top-nav-inner">
+    <button id="dnav-hisab" class="active" onclick="switchTab('hisab')">📝 Hisab</button>
+    <button id="dnav-history" onclick="switchTab('history')">📚 History</button>
+    <button id="dnav-statement" onclick="switchTab('statement')">📒 Statement</button>
+    <button id="dnav-bank" onclick="switchTab('bank')">🏦 Bank / Online</button>
+  </div>
+</nav>
+
+<main>
+  <!-- TAB 1: HISAB -->
+  <section id="tab-hisab" class="tab-pane active">
+    <div class="card">
+      <div class="field" style="max-width: 260px; margin-bottom: 0;">
+        <label>Date <span class="mr">दिनांक</span></label>
+        <div class="date-ddmmyyyy-wrap">
+          <input type="text" class="date-text" id="entryDate_disp" placeholder="dd/mm/yyyy" maxlength="10" oninput="onDateTextInput('entryDate', this.value, () => onDateChange())">
+          <span class="date-picker-btn">📅</span>
+          <input type="date" class="date-native" id="entryDate" onchange="syncDateDisplay('entryDate'); onDateChange()">
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- LEFT COLUMN -->
+      <div>
+        <!-- SECTION 1 -->
+        <div class="card">
+          <div class="card-title">
+            <span>1. Net Sale as per Computer</span>
+            <span class="badge">पक्की विक्री</span>
+          </div>
+          <div class="field">
+            <label>Computer Net Sale (₹) <span class="mr">कॉम्प्युटरनुसार पक्की विक्री</span></label>
+            <input type="number" step="0.01" id="compNetSale" placeholder="0" oninput="recalc()">
+          </div>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="card">
+          <div class="card-title">
+            <span>2. Actual Cash Calculation</span>
+            <span class="badge">रोख हिशोब</span>
+          </div>
+          <div class="field">
+            <label>+ Cash Remaining (₹) <span class="mr">रोख शिल्लक</span></label>
+            <input type="number" step="0.01" id="cashRemaining" placeholder="0" oninput="recalc()">
+          </div>
+          <div class="field">
+            <label>+ Online Collection (₹) <span class="mr">ऑनलाईन पेमेंट</span></label>
+            <input type="number" step="0.01" id="onlineCollection" placeholder="0" oninput="recalc()">
+          </div>
+          <div class="field">
+            <label>+ Cash Payments (₹) <span class="mr">खर्च / शेतकरी Payment</span></label>
+            <input type="number" step="0.01" id="cashPayments" placeholder="0" oninput="recalc()">
+          </div>
+          <div class="field">
+            <label>+ Other if any (₹) <span class="mr">इतर</span></label>
+            <input type="number" step="0.01" id="otherAdd" placeholder="0" oninput="recalc()">
+          </div>
+
+          <div class="row-summary">
+            <span>Total / एकूण</span>
+            <span id="sec3Total">₹0.00</span>
+          </div>
+
+          <div class="field">
+            <label>− Udhari Collection (₹) <span class="mr">उधारी जमा</span></label>
+            <input type="number" step="0.01" id="udhariCollection" placeholder="0" oninput="recalc()">
+          </div>
+          <div class="field">
+            <label>− Additional Cash (A) (₹) <span class="mr">आजच्या व्यापारा व्यतिरिक्त रोख</span></label>
+            <input type="number" step="0.01" id="additionalCash" placeholder="0" oninput="recalc()">
+          </div>
+          <div class="field">
+            <label>− Other Income (₹) <span class="mr">इतर उत्पन्न</span></label>
+            <input type="number" step="0.01" id="otherIncome" placeholder="0" oninput="recalc()">
+          </div>
+
+          <div class="row-summary highlight">
+            <span>= Net Cash Sale (रोख विक्री)</span>
+            <span id="actualNetCashSale">₹0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div>
+        <!-- SECTION 4 -->
+        <div class="card">
+          <div class="card-title">
+            <span>3. Reconciliation / ताळमेळ</span>
+            <span class="badge">अंतिम फरक</span>
+          </div>
+          <div class="field">
+            <label>Net Cash Sale (from Sec 2) <span class="mr">रोख विक्री</span></label>
+            <input type="number" id="sec4CashSale" readonly value="0">
+          </div>
+          <div class="field">
+            <label>+ Net Credit Sale (Manual) (₹) <span class="mr">उधार विक्री (स्वतः भरा)</span></label>
+            <input type="number" step="0.01" id="sec4CreditSale" placeholder="0" oninput="recalc()">
+          </div>
+          <div class="row-summary">
+            <span>= Net Sale* (एकूण विक्री*)</span>
+            <span id="sec4NetSale">₹0.00</span>
+          </div>
+          <div class="status-box status-match" id="diffBox">
+            <span id="diffLabel">Difference (Matched / बरोबर)</span>
+            <span id="diffValue">₹0.00</span>
+          </div>
+        </div>
+
+        <!-- LATER ADJUSTMENTS -->
+        <div class="card" style="border-left: 4px solid var(--amber);">
+          <div class="card-title">
+            <span style="color: var(--amber);">Later Adjustments / नंतरचे बदल</span>
+            <span class="badge badge-amber">Optional</span>
+          </div>
+          <p class="section-note">Add or deduct changes discovered later for this date.</p>
+          <div id="adjContainer"></div>
+          <button class="btn btn-secondary btn-sm" onclick="addAdjRow()">+ Add Transaction / व्यवहार जोडा</button>
+
+          <div class="row-summary" style="margin-top: 12px;">
+            <span>Net Adjustment (एकूण बदल)</span>
+            <span id="adjNetTotal">₹0.00</span>
+          </div>
+          <div class="status-box status-match" id="adjDiffBox">
+            <span id="adjDiffLabel">Adjusted Final Diff</span>
+            <span id="adjDiffValue">₹0.00</span>
+          </div>
+        </div>
+
+        <!-- SAVE BAR -->
+        <div class="card">
+          <div class="action-bar" style="margin-top:0;">
+            <button class="btn btn-primary" style="flex:1;" onclick="saveEntry()">💾 Save Entry / जतन करा</button>
+            <button class="btn btn-secondary" onclick="clearForm()">New / Clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEPARATE BOX: ONLINE PAYMENTS (MULTIPLE TRANSACTIONS) -->
+    <div class="card" style="border-left: 4px solid var(--blue);">
+      <div class="card-title">
+        <span style="color: var(--blue);">Online Payments / बँक पेमेंट</span>
+        <span class="badge badge-blue">Not part of Hisab / हिशोबाचा भाग नाही</span>
+      </div>
+      <p class="section-note">Track multiple online/bank payments with notes for this date. Included automatically in your Bank / Online statement.</p>
+      <div id="opayContainer"></div>
+      <div class="action-bar" style="margin-top: 8px; justify-content: space-between; align-items: center;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="addOnlinePayRow()">+ Add Online Payment</button>
+        </div>
+        <div style="font-weight: 800; color: var(--blue); font-size: 1rem;">
+          Total: <span id="opayTotal">₹0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEPARATE BOX: OUTSIDE CASH PAYMENTS -->
+    <div class="card" style="border-left: 4px solid var(--accent);">
+      <div class="card-title">
+        <span style="color: var(--accent);">Outside Cash Payments / बाहेरील रोख पेमेंट</span>
+        <span class="badge badge-green">Not part of Hisab / हिशोबाचा भाग नाही</span>
+      </div>
+      <p class="section-note">Track multiple outside cash payments with notes. Saved separately from daily Hisab calculations.</p>
+      <div id="cpayContainer"></div>
+      <div class="action-bar" style="margin-top: 8px; justify-content: space-between; align-items: center;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="addCashPayRow()">+ Add Cash Payment</button>
+        </div>
+        <div style="font-weight: 800; color: var(--accent); font-size: 1rem;">
+          Total: <span id="cpayTotal">₹0.00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: HISTORY -->
+  <section id="tab-history" class="tab-pane">
+    <div class="card">
+      <div class="card-title">
+        <span>Hisab Differences Statement / हिशोब फरक स्टेटमेंट</span>
+        <span class="badge" id="historyCount">0 entries</span>
+      </div>
+      <div class="filter-bar no-print">
+        <div class="fg">
+          <label>View Mode</label>
+          <select id="histViewMode" onchange="renderHistory()">
+            <option value="date">Date-wise / दिनांकानुसार</option>
+            <option value="month">Month-wise / महिन्यानुसार</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>From Date</label>
+          <div class="date-ddmmyyyy-wrap">
+          <input type="text" class="date-text" id="histFrom_disp" placeholder="dd/mm/yyyy" maxlength="10" oninput="onDateTextInput('histFrom', this.value, () => renderHistory())">
+          <span class="date-picker-btn">📅</span>
+          <input type="date" class="date-native" id="histFrom" onchange="syncDateDisplay('histFrom'); renderHistory()">
+        </div>
+        </div>
+        <div class="fg">
+          <label>To Date</label>
+          <div class="date-ddmmyyyy-wrap">
+          <input type="text" class="date-text" id="histTo_disp" placeholder="dd/mm/yyyy" maxlength="10" oninput="onDateTextInput('histTo', this.value, () => renderHistory())">
+          <span class="date-picker-btn">📅</span>
+          <input type="date" class="date-native" id="histTo" onchange="syncDateDisplay('histTo'); renderHistory()">
+        </div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="setHistoryThisMonth()">This Month</button>
+          <button class="btn btn-secondary btn-sm" onclick="clearHistoryRange()">All</button>
+          <button class="btn btn-secondary btn-sm" onclick="toggleHistorySort()">Sort ↑↓</button>
+          <button class="btn btn-success btn-sm" onclick="exportFullCSV()">⬇ Export Full CSV</button>
+          <button class="btn btn-primary btn-sm" onclick="backupJSON()">⬇ Backup (.json)</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('restoreInput').click()">⬆ Restore (.json)</button>
+          <button class="btn btn-primary btn-sm" onclick="window.print()">🖨 Print / PDF</button>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-card"><div class="lbl">Entries / Months Shown</div><div class="val" id="hsCountVal">0</div></div>
+        <div class="stat-card"><div class="lbl">Total Difference</div><div class="val" id="hsTotalDiff">₹0.00</div></div>
+        <div class="stat-card"><div class="lbl">Total Net Adjustment</div><div class="val" id="hsTotalAdj">₹0.00</div></div>
+        <div class="stat-card" style="background:var(--accent-bg); border-color:#99f6e4;"><div class="lbl">Total Adjusted Diff</div><div class="val" style="color:var(--accent);" id="hsTotalAdjDiff">₹0.00</div></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead id="historyHead">
+            <tr>
+              <th>Date</th>
+              <th class="num">Comp Net Sale</th>
+              <th class="num">Net Sale*</th>
+              <th class="num">Difference</th>
+              <th class="num">Adj Diff</th>
+              <th class="no-print">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CASH STATEMENT -->
+  <section id="tab-statement" class="tab-pane">
+    <div class="card">
+      <div class="card-title">
+        <span>Cash Statement / खाते स्टेटमेंट</span>
+        <span class="badge">Cash Remaining (+) / Add. Cash A (−)</span>
+      </div>
+      <div class="filter-bar no-print">
+        <div class="fg">
+          <label>Opening Cash Balance (₹)</label>
+          <input type="number" step="0.01" id="openCashBal" onchange="saveBalances(); renderCashStatement()">
+        </div>
+        <div class="fg">
+          <label>From Date</label>
+          <div class="date-ddmmyyyy-wrap">
+          <input type="text" class="date-text" id="stmtFrom_disp" placeholder="dd/mm/yyyy" maxlength="10" oninput="onDateTextInput('stmtFrom', this.value, () => renderCashStatement())">
+          <span class="date-picker-btn">📅</span>
+          <input type="date" class="date-native" id="stmtFrom" onchange="syncDateDisplay('stmtFrom'); renderCashStatement()">
+        </div>
+        </div>
+        <div class="fg">
+          <label>To Date</label>
+          <div class="date-ddmmyyyy-wrap">
+          <input type="text" class="date-text" id="stmtTo_disp" placeholder="dd/mm/yyyy" maxlength="10" oninput="onDateTextInput('stmtTo', this.value, () => renderCashStatement())">
+          <span class="date-picker-btn">📅</span>
+          <input type="date" class="date-native" id="stmtTo" onchange="syncDateDisplay('stmtTo'); renderCashStatement()">
+        </div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="setThisMonth('stmt')">This Month</button>
+          <button class="btn btn-secondary btn-sm" onclick="clearRange('stmt')">All</button>
+          <button class="btn btn-secondary btn-sm" onclick="toggleSort('stmt')">Sort ↑↓</button>
+          <button class="btn btn-success btn-sm" onclick="exportCashStatementCSV()">⬇ CSV</button>
+          <button class="btn btn-primary btn-sm" onclick="window.print()">🖨 Print / PDF</button>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-card"><div class="lbl">Opening Balance</div><div class="val" id="csOpen">₹0.00</div></div>
+        <div class="stat-card"><div class="lbl">Total Credit (Cash Rem.)</div><div class="val credit" id="csCred">₹0.00</div></div>
+        <div class="stat-card"><div class="lbl">Total Debit (Add. Cash A)</div><div class="val debit" id="csDeb">₹0.00</div></div>
+        <div class="stat-card" style="background:var(--accent-bg); border-color:#99f6e4;"><div class="lbl">Closing Balance</div><div class="val" style="color:var(--accent);" id="csClose">₹0.00</div></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th class="num">Credit (Cash Remaining)</th>
+              <th class="num">Debit (Add. Cash A)</th>
+              <th class="num">Running Balance</th>
+            </tr>
+          </thead>
+          <tbody id="stmtBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BANK / ONLINE -->
+  <section id="tab-bank" class="tab-pane">
+    <div class="card">
+      <div class="card-title">
+        <span style="color: var(--blue);">Bank / Online Statement / बँक स्टेटमेंट</span>
+        <span class="badge badge-blue">Online Coll. (+) / Online Pay (−)</span>
+      </div>
+      <div class="filter-bar no-print">
+        <div class="fg">
+          <label>Opening Bank Balance (₹)</label>
+          <input type="number" step="0.01" id="openBankBal" onchange="saveBalances(); renderBankStatement()">
+        </div>
+        <div class="fg">
+          <label>From Date</label>
+          <div class="date-ddmmyyyy-wrap">
+          <input type="text" class="date-text" id="bankFrom_disp" placeholder="dd/mm/yyyy" maxlength="10" oninput="onDateTextInput('bankFrom', this.value, () => renderBankStatement())">
+          <span class="date-picker-btn">📅</span>
+          <input type="date" class="date-native" id="bankFrom" onchange="syncDateDisplay('bankFrom'); renderBankStatement()">
+        </div>
+        </div>
+        <div class="fg">
+          <label>To Date</label>
+          <div class="date-ddmmyyyy-wrap">
+          <input type="text" class="date-text" id="bankTo_disp" placeholder="dd/mm/yyyy" maxlength="10" oninput="onDateTextInput('bankTo', this.value, () => renderBankStatement())">
+          <span class="date-picker-btn">📅</span>
+          <input type="date" class="date-native" id="bankTo" onchange="syncDateDisplay('bankTo'); renderBankStatement()">
+        </div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="setThisMonth('bank')">This Month</button>
+          <button class="btn btn-secondary btn-sm" onclick="clearRange('bank')">All</button>
+          <button class="btn btn-secondary btn-sm" onclick="toggleSort('bank')">Sort ↑↓</button>
+          <button class="btn btn-blue btn-sm" onclick="exportBankStatementCSV()">⬇ CSV</button>
+          <button class="btn btn-primary btn-sm" onclick="window.print()">🖨 Print / PDF</button>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-card"><div class="lbl">Opening Bank Balance</div><div class="val" id="bkOpen">₹0.00</div></div>
+        <div class="stat-card"><div class="lbl">Total Online Collection</div><div class="val credit" id="bkCred">₹0.00</div></div>
+        <div class="stat-card"><div class="lbl">Total Online Payments</div><div class="val debit" id="bkDeb">₹0.00</div></div>
+        <div class="stat-card" style="background:var(--blue-bg); border-color:#93c5fd;"><div class="lbl">Remaining Bank Balance</div><div class="val" style="color:var(--blue);" id="bkClose">₹0.00</div></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th class="num">Credit (Online Coll.)</th>
+              <th class="num">Debit (Online Pay)</th>
+              <th>Note</th>
+              <th class="num">Running Balance</th>
+            </tr>
+          </thead>
+          <tbody id="bankBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav no-print">
+  <button id="mnav-hisab" class="active" onclick="switchTab('hisab')"><span class="ico">📝</span>Hisab</button>
+  <button id="mnav-history" onclick="switchTab('history')"><span class="ico">📚</span>History</button>
+  <button id="mnav-statement" onclick="switchTab('statement')"><span class="ico">📒</span>Statement</button>
+  <button id="mnav-bank" onclick="switchTab('bank')"><span class="ico">🏦</span>Bank</button>
+</nav>
+
+
+<div class="modal-backdrop no-print" id="driveModal" onclick="if(event.target===this) closeDriveModal()">
+  <div class="modal-box">
+    <h3>☁ Google Drive Sync Settings</h3>
+    <p>Paste your <strong>Google Apps Script Web App URL</strong> below to sync your Daily Hisab data automatically to <code>daily_hisab_data.json</code> in your Google Drive across all devices.</p>
+    <div class="field">
+      <label>Web App URL</label>
+      <input type="text" id="driveUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+    </div>
+    <p style="font-size:0.78rem; margin-top:-4px;" id="driveLastSyncInfo">Status: Not connected yet.</p>
+    <div class="action-bar" style="justify-content:flex-end; margin-top:12px;">
+      <button class="btn btn-secondary btn-sm" onclick="closeDriveModal()">Close</button>
+      <button class="btn btn-danger btn-sm" onclick="disconnectDrive()">Disconnect</button>
+      <button class="btn btn-primary btn-sm" onclick="saveDriveUrlAndSync()">Save &amp; Connect</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const STORAGE_KEY = 'daily_hisab_entries_v2';
+const BAL_KEY = 'daily_hisab_balances_v2';
+const CPAY_KEY = 'daily_hisab_cash_payments_v2';
+const OPAY_KEY = 'daily_hisab_online_payments_v2';
+
+const DRIVE_URL_KEY = 'daily_hisab_drive_url_v1';
+const DRIVE_SYNC_META_KEY = 'daily_hisab_drive_last_sync_v1';
+
+// Optional: you can also hardcode your Web App URL here so new devices connect automatically
+const DEFAULT_DRIVE_SCRIPT_URL = '';
+
+let driveSyncTimer = null;
+
+function getDriveUrl() {
+  return (localStorage.getItem(DRIVE_URL_KEY) || DEFAULT_DRIVE_SCRIPT_URL || '').trim();
+}
+
+function setSyncStatus(state, label) {
+  const dot = document.getElementById('syncDot');
+  const txt = document.getElementById('syncText');
+  if (dot) {
+    dot.className = 'sync-dot' + (state === 'ok' ? ' ok' : state === 'busy' ? ' busy' : state === 'err' ? ' err' : '');
+  }
+  if (txt) txt.textContent = label;
+}
+
+function openDriveModal() {
+  const url = getDriveUrl();
+  document.getElementById('driveUrlInput').value = url;
+  const last = localStorage.getItem(DRIVE_SYNC_META_KEY);
+  const info = document.getElementById('driveLastSyncInfo');
+  if (url) {
+    info.textContent = last ? ('Connected • Last synced: ' + last) : 'Connected • Not synced yet.';
+  } else {
+    info.textContent = 'Status: Local only (paste your Apps Script URL to sync via Google Drive).';
+  }
+  document.getElementById('driveModal').classList.add('open');
+}
+
+function closeDriveModal() {
+  document.getElementById('driveModal').classList.remove('open');
+}
+
+function disconnectDrive() {
+  localStorage.removeItem(DRIVE_URL_KEY);
+  setSyncStatus('', 'Drive Setup');
+  document.getElementById('driveUrlInput').value = '';
+  document.getElementById('driveLastSyncInfo').textContent = 'Disconnected. Using local storage only.';
+  toast('Disconnected from Google Drive');
+}
+
+async function saveDriveUrlAndSync() {
+  const url = document.getElementById('driveUrlInput').value.trim();
+  if (!url) {
+    toast('Please enter your Web App URL');
+    return;
+  }
+  localStorage.setItem(DRIVE_URL_KEY, url);
+  closeDriveModal();
+  await syncFromDrive(true);
+}
+
+function buildPayload() {
+  return {
+    version: 3,
+    updatedAt: new Date().toISOString(),
+    balances: {
+      cash: parseFloat(document.getElementById('openCashBal').value) || 0,
+      bank: parseFloat(document.getElementById('openBankBal').value) || 0
+    },
+    entries,
+    cashPayments,
+    onlinePaymentsList
+  };
+}
+
+function scheduleDrivePush() {
+  if (!getDriveUrl()) return;
+  clearTimeout(driveSyncTimer);
+  setSyncStatus('busy', 'Saving...');
+  driveSyncTimer = setTimeout(() => {
+    pushToDrive(false);
+  }, 600);
+}
+
+async function pushToDrive(showToast = false) {
+  const url = getDriveUrl();
+  if (!url) return;
+  setSyncStatus('busy', 'Syncing...');
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ data: buildPayload() })
+    });
+    const json = await res.json();
+    if (json && json.ok) {
+      const stamp = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      localStorage.setItem(DRIVE_SYNC_META_KEY, stamp);
+      setSyncStatus('ok', 'Synced');
+      if (showToast) toast('Saved to Google Drive ✓');
+    } else {
+      throw new Error(json?.error || 'Sync failed');
+    }
+  } catch (err) {
+    console.error('Drive push error:', err);
+    setSyncStatus('err', 'Sync Err');
+    if (showToast) toast('Drive save failed (check URL/access)');
+  }
+}
+
+async function syncFromDrive(showToast = false) {
+  const url = getDriveUrl();
+  if (!url) {
+    if (showToast) openDriveModal();
+    return;
+  }
+  setSyncStatus('busy', 'Loading...');
+  try {
+    const res = await fetch(url, { method: 'GET' });
+    const json = await res.json();
+    if (json && json.ok && json.data) {
+      const d = json.data;
+      if (d.entries && typeof d.entries === 'object') entries = d.entries;
+      if (Array.isArray(d.cashPayments)) cashPayments = d.cashPayments;
+      if (Array.isArray(d.onlinePaymentsList)) onlinePaymentsList = d.onlinePaymentsList;
+      if (d.balances) {
+        document.getElementById('openCashBal').value = d.balances.cash || 0;
+        document.getElementById('openBankBal').value = d.balances.bank || 0;
+        localStorage.setItem(BAL_KEY, JSON.stringify(d.balances));
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      localStorage.setItem(CPAY_KEY, JSON.stringify(cashPayments));
+      localStorage.setItem(OPAY_KEY, JSON.stringify(onlinePaymentsList));
+
+      renderOnlinePayRows();
+      renderCashPayRows();
+      loadEntryToForm(document.getElementById('entryDate').value || todayStr());
+      renderHistory();
+      renderCashStatement();
+      renderBankStatement();
+
+      const stamp = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      localStorage.setItem(DRIVE_SYNC_META_KEY, stamp);
+      setSyncStatus('ok', 'Synced');
+      if (showToast) toast('Synced from Google Drive ✓');
+    } else {
+      throw new Error(json?.error || 'Invalid response');
+    }
+  } catch (err) {
+    console.error('Drive pull error:', err);
+    setSyncStatus('err', 'Offline');
+    if (showToast) toast('Could not reach Google Drive');
+  }
+}
+
+
+let entries = {};
+let cashPayments = [];
+let onlinePaymentsList = [];
+let sortDirs = { stmt: 'asc', bank: 'asc', hist: 'desc' };
+
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function fmtDate(iso) {
+  if (!iso) return '';
+  const parts = String(iso).split('-');
+  if (parts.length !== 3) return iso;
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+function parseDDMMYYYY(str) {
+  const s = String(str || '').trim();
+  const m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!m) return null;
+  const dd = parseInt(m[1], 10), mm = parseInt(m[2], 10), yyyy = parseInt(m[3], 10);
+  if (mm < 1 || mm > 12 || dd < 1 || dd > 31) return null;
+  return `${yyyy}-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;
+}
+function syncDateDisplay(id) {
+  const el = document.getElementById(id);
+  const disp = document.getElementById(id + '_disp');
+  if (!el || !disp) return;
+  disp.value = el.value ? fmtDate(el.value) : '';
+}
+function setDateVal(id, iso) {
+  const el = document.getElementById(id);
+  if (el) el.value = iso || '';
+  syncDateDisplay(id);
+}
+function onDateTextInput(id, val, cb) {
+  const el = document.getElementById(id);
+  if (!val.trim()) {
+    if (el) el.value = '';
+    if (cb) cb();
+    return;
+  }
+  const iso = parseDDMMYYYY(val);
+  if (iso && el) {
+    el.value = iso;
+    if (cb) cb();
+  }
+}
+function getNum(id) {
+  const v = parseFloat(document.getElementById(id)?.value);
+  return isNaN(v) ? 0 : v;
+}
+function fmt(n) {
+  const num = Number(n) || 0;
+  return '₹' + num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2200);
+}
+function escapeHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function loadStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    entries = raw ? JSON.parse(raw) : {};
+  } catch(e) { entries = {}; }
+  try {
+    const rawC = localStorage.getItem(CPAY_KEY);
+    cashPayments = rawC ? JSON.parse(rawC) : [];
+  } catch(e) { cashPayments = []; }
+  try {
+    const rawO = localStorage.getItem(OPAY_KEY);
+    onlinePaymentsList = rawO ? JSON.parse(rawO) : [];
+  } catch(e) { onlinePaymentsList = []; }
+  // Backward compatibility: migrate single onlinePayments fields from old entries if list is empty
+  if (onlinePaymentsList.length === 0) {
+    Object.keys(entries).sort().forEach(d => {
+      const e = entries[d];
+      if (e && (Number(e.onlinePayments) > 0 || (e.onlinePaymentNote && e.onlinePaymentNote.trim()))) {
+        onlinePaymentsList.push({
+          date: d,
+          amount: Number(e.onlinePayments) || 0,
+          note: e.onlinePaymentNote || ''
+        });
+      }
+    });
+    if (onlinePaymentsList.length > 0) persistOnlinePayments();
+  }
+  try {
+    const rawB = localStorage.getItem(BAL_KEY);
+    const b = rawB ? JSON.parse(rawB) : { cash: 0, bank: 0 };
+    document.getElementById('openCashBal').value = b.cash || 0;
+    document.getElementById('openBankBal').value = b.bank || 0;
+  } catch(e) {}
+}
+function saveBalances() {
+  const b = {
+    cash: parseFloat(document.getElementById('openCashBal').value) || 0,
+    bank: parseFloat(document.getElementById('openBankBal').value) || 0
+  };
+  localStorage.setItem(BAL_KEY, JSON.stringify(b));
+  scheduleDrivePush();
+}
+function persistEntries() { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); scheduleDrivePush(); }
+function persistCashPayments() { localStorage.setItem(CPAY_KEY, JSON.stringify(cashPayments)); scheduleDrivePush(); }
+function persistOnlinePayments() { localStorage.setItem(OPAY_KEY, JSON.stringify(onlinePaymentsList)); scheduleDrivePush(); }
+
+function switchTab(name) {
+  try {
+    document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelectorAll('.top-nav button, .bottom-nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById('dnav-' + name)?.classList.add('active');
+    document.getElementById('mnav-' + name)?.classList.add('active');
+    if (name === 'history') renderHistory();
+    if (name === 'statement') renderCashStatement();
+    if (name === 'bank') renderBankStatement();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch(e) { console.error(e); }
+}
+
+function getCurrentEntryDate() {
+  return document.getElementById('entryDate')?.value || todayStr();
+}
+function readAdjRows() {
+  const entryDate = getCurrentEntryDate();
+  const rows = [];
+  document.querySelectorAll('#adjContainer .adj-row').forEach(row => {
+    rows.push({
+      type: row.querySelector('.adj-type').value,
+      amount: parseFloat(row.querySelector('.adj-amt').value) || 0,
+      note: row.querySelector('.adj-note').value.trim(),
+      date: entryDate
+    });
+  });
+  return rows;
+}
+function addAdjRow(data = null) {
+  const c = document.getElementById('adjContainer');
+  const div = document.createElement('div');
+  div.className = 'adj-row';
+  div.innerHTML = `
+    <select class="adj-type" onchange="recalc()">
+      <option value="add" ${data?.type==='add'?'selected':''}>+ Add (जमा)</option>
+      <option value="deduct" ${data?.type==='deduct'?'selected':''}>− Deduct (नावे)</option>
+    </select>
+    <input type="number" step="0.01" class="adj-amt" placeholder="Amount ₹" value="${data ? (data.amount||'') : ''}" oninput="recalc()">
+    <input type="text" class="adj-note" placeholder="Reason / Note" value="${escapeHtml(data?.note || '')}">
+    <button type="button" class="btn btn-danger" onclick="this.parentElement.remove(); recalc();">×</button>
+  `;
+  c.appendChild(div);
+  recalc();
+}
+
+// --- ONLINE PAYMENTS (MULTIPLE TRANSACTIONS) ---
+function renderOnlinePayRows() {
+  const c = document.getElementById('opayContainer');
+  c.innerHTML = '';
+  const entryDate = getCurrentEntryDate();
+  let total = 0;
+  onlinePaymentsList.forEach((p, idx) => {
+    if (p.date !== entryDate) return;
+    total += Number(p.amount) || 0;
+    const div = document.createElement('div');
+    div.className = 'opay-row';
+    div.innerHTML = `
+      <input type="number" step="0.01" placeholder="Amount ₹" value="${p.amount || ''}" oninput="updateOnlinePay(${idx}, 'amount', parseFloat(this.value)||0)">
+      <input type="text" placeholder="Note / Remark (e.g. Supplier transfer, rent)" value="${escapeHtml(p.note || '')}" oninput="updateOnlinePay(${idx}, 'note', this.value)">
+      <button type="button" class="btn btn-danger" onclick="deleteOnlinePay(${idx})">×</button>
+    `;
+    c.appendChild(div);
+  });
+  document.getElementById('opayTotal').textContent = fmt(total);
+}
+function addOnlinePayRow() {
+  onlinePaymentsList.push({ date: getCurrentEntryDate(), amount: 0, note: '' });
+  persistOnlinePayments();
+  renderOnlinePayRows();
+}
+function updateOnlinePay(idx, field, val) {
+  onlinePaymentsList[idx][field] = val;
+  persistOnlinePayments();
+  const entryDate = getCurrentEntryDate();
+  const total = onlinePaymentsList.filter(p => p.date === entryDate).reduce((s, p) => s + (Number(p.amount)||0), 0);
+  document.getElementById('opayTotal').textContent = fmt(total);
+}
+function deleteOnlinePay(idx) {
+  onlinePaymentsList.splice(idx, 1);
+  persistOnlinePayments();
+  renderOnlinePayRows();
+}
+
+// --- OUTSIDE CASH PAYMENTS (MULTIPLE TRANSACTIONS) ---
+function renderCashPayRows() {
+  const c = document.getElementById('cpayContainer');
+  c.innerHTML = '';
+  const entryDate = getCurrentEntryDate();
+  let total = 0;
+  cashPayments.forEach((p, idx) => {
+    if (p.date !== entryDate) return;
+    total += Number(p.amount) || 0;
+    const div = document.createElement('div');
+    div.className = 'cpay-row';
+    div.innerHTML = `
+      <input type="number" step="0.01" placeholder="Amount ₹" value="${p.amount || ''}" oninput="updateCashPay(${idx}, 'amount', parseFloat(this.value)||0)">
+      <input type="text" placeholder="Note / Remark" value="${escapeHtml(p.note || '')}" oninput="updateCashPay(${idx}, 'note', this.value)">
+      <button type="button" class="btn btn-danger" onclick="deleteCashPay(${idx})">×</button>
+    `;
+    c.appendChild(div);
+  });
+  document.getElementById('cpayTotal').textContent = fmt(total);
+}
+function addCashPayRow() {
+  cashPayments.push({ date: getCurrentEntryDate(), amount: 0, note: '' });
+  persistCashPayments();
+  renderCashPayRows();
+}
+function updateCashPay(idx, field, val) {
+  cashPayments[idx][field] = val;
+  persistCashPayments();
+  const entryDate = getCurrentEntryDate();
+  const total = cashPayments.filter(p => p.date === entryDate).reduce((s, p) => s + (Number(p.amount)||0), 0);
+  document.getElementById('cpayTotal').textContent = fmt(total);
+}
+function deleteCashPay(idx) {
+  cashPayments.splice(idx, 1);
+  persistCashPayments();
+  renderCashPayRows();
+}
+
+function getOnlinePaymentsForDate(date) {
+  const rows = onlinePaymentsList.filter(p => p.date === date);
+  const amount = rows.reduce((s, p) => s + (Number(p.amount)||0), 0);
+  const note = rows.map(p => (p.note || '').trim()).filter(Boolean).join(' | ');
+  return { amount, note };
+}
+
+function recalc() {
+  const compNet = getNum('compNetSale');
+  const cashRem = getNum('cashRemaining');
+  const onlineColl = getNum('onlineCollection');
+  const cashPay = getNum('cashPayments');
+  const otherAdd = getNum('otherAdd');
+  const totalSec3 = cashRem + onlineColl + cashPay + otherAdd;
+
+  const udhari = getNum('udhariCollection');
+  const addCash = getNum('additionalCash');
+  const otherInc = getNum('otherIncome');
+  const actualNetCash = totalSec3 - udhari - addCash - otherInc;
+
+  document.getElementById('sec3Total').textContent = fmt(totalSec3);
+  document.getElementById('actualNetCashSale').textContent = fmt(actualNetCash);
+  document.getElementById('sec4CashSale').value = actualNetCash.toFixed(2);
+
+  const sec4Credit = getNum('sec4CreditSale');
+  const netSaleStar = actualNetCash + sec4Credit;
+  document.getElementById('sec4NetSale').textContent = fmt(netSaleStar);
+
+  const diff = netSaleStar - compNet;
+  setDiffBox('diffBox', 'diffLabel', 'diffValue', diff, 'Difference');
+
+  const adjRows = readAdjRows();
+  let adjNet = 0;
+  adjRows.forEach(r => { adjNet += r.type === 'deduct' ? -r.amount : r.amount; });
+  document.getElementById('adjNetTotal').textContent = fmt(adjNet);
+
+  const adjFinal = diff + adjNet;
+  setDiffBox('adjDiffBox', 'adjDiffLabel', 'adjDiffValue', adjFinal, 'Adjusted Final Diff');
+}
+
+function setDiffBox(boxId, lblId, valId, val, prefix) {
+  const box = document.getElementById(boxId);
+  const lbl = document.getElementById(lblId);
+  const vEl = document.getElementById(valId);
+  box.classList.remove('status-match', 'status-short', 'status-excess');
+  if (Math.abs(val) < 0.005) {
+    box.classList.add('status-match');
+    lbl.textContent = prefix + ' (Matched / बरोबर)';
+  } else if (val < 0) {
+    box.classList.add('status-short');
+    lbl.textContent = prefix + ' (Short / कमी)';
+  } else {
+    box.classList.add('status-excess');
+    lbl.textContent = prefix + ' (Excess / जास्त)';
+  }
+  vEl.textContent = fmt(val);
+}
+
+function saveEntry() {
+  const date = document.getElementById('entryDate').value;
+  if (!date) { toast('Please select a date'); return; }
+  const adjRows = readAdjRows();
+  const compNetSale = getNum('compNetSale');
+  const cashRemaining = getNum('cashRemaining');
+  const onlineCollection = getNum('onlineCollection');
+  const cashPaymentsVal = getNum('cashPayments');
+  const otherAdd = getNum('otherAdd');
+  const udhariCollection = getNum('udhariCollection');
+  const additionalCash = getNum('additionalCash');
+  const otherIncome = getNum('otherIncome');
+  const sec4CreditSale = getNum('sec4CreditSale');
+  const op = getOnlinePaymentsForDate(date);
+
+  const sec3Total = cashRemaining + onlineCollection + cashPaymentsVal + otherAdd;
+  const actualNetCashSale = sec3Total - udhariCollection - additionalCash - otherIncome;
+  const sec4NetSale = actualNetCashSale + sec4CreditSale;
+  const diff = sec4NetSale - compNetSale;
+  const adjNet = adjRows.reduce((s, r) => s + (r.type === 'deduct' ? -r.amount : r.amount), 0);
+
+  const normalizedAdjRows = adjRows.map(r => ({ ...r, date }));
+  entries[date] = {
+    date, compNetSale, cashRemaining, onlineCollection, cashPayments: cashPaymentsVal,
+    otherAdd, udhariCollection, additionalCash, otherIncome,
+    sec3Total, actualNetCashSale, sec4CreditSale, sec4NetSale, diff,
+    adjustments: normalizedAdjRows, adjNet, adjDiff: diff + adjNet,
+    onlinePayments: op.amount, onlinePaymentNote: op.note
+  };
+  persistEntries();
+  toast('Saved entry for ' + fmtDate(date) + ' ✓');
+}
+
+function loadEntryToForm(date) {
+  const e = entries[date];
+  setDateVal('entryDate', date);
+  const ids = ['compNetSale','cashRemaining','onlineCollection','cashPayments','otherAdd','udhariCollection','additionalCash','otherIncome','sec4CreditSale'];
+  if (!e) {
+    ids.forEach(id => document.getElementById(id).value = '');
+    document.getElementById('adjContainer').innerHTML = '';
+    recalc();
+    return;
+  }
+  document.getElementById('compNetSale').value = e.compNetSale ?? '';
+  document.getElementById('cashRemaining').value = e.cashRemaining ?? '';
+  document.getElementById('onlineCollection').value = e.onlineCollection ?? '';
+  document.getElementById('cashPayments').value = e.cashPayments ?? '';
+  document.getElementById('otherAdd').value = e.otherAdd ?? '';
+  document.getElementById('udhariCollection').value = e.udhariCollection ?? '';
+  document.getElementById('additionalCash').value = e.additionalCash ?? '';
+  document.getElementById('otherIncome').value = e.otherIncome ?? '';
+  document.getElementById('sec4CreditSale').value = e.sec4CreditSale ?? '';
+  document.getElementById('adjContainer').innerHTML = '';
+  (e.adjustments || []).forEach(r => addAdjRow(r));
+  recalc();
+}
+function onDateChange() { loadEntryToForm(document.getElementById('entryDate').value); renderOnlinePayRows(); renderCashPayRows(); }
+function clearForm() { loadEntryToForm(todayStr()); toast('Ready for new entry'); }
+function deleteEntry(date) {
+  if (!confirm('Delete entry for ' + fmtDate(date) + '?')) return;
+  delete entries[date];
+  persistEntries();
+  renderHistory();
+  toast('Deleted ' + fmtDate(date));
+}
+
+function setHistoryThisMonth() {
+  const now = new Date();
+  const y = now.getFullYear(), m = String(now.getMonth()+1).padStart(2,'0');
+  const last = new Date(y, now.getMonth()+1, 0).getDate();
+  setDateVal('histFrom', `${y}-${m}-01`);
+  setDateVal('histTo', `${y}-${m}-${String(last).padStart(2,'0')}`);
+  renderHistory();
+}
+function clearHistoryRange() {
+  setDateVal('histFrom', '');
+  setDateVal('histTo', '');
+  renderHistory();
+}
+function toggleHistorySort() {
+  sortDirs.hist = sortDirs.hist === 'asc' ? 'desc' : 'asc';
+  renderHistory();
+}
+function formatMonthLabel(ym) {
+  const parts = String(ym || '').split('-');
+  if (parts.length < 2) return ym;
+  const year = parseInt(parts[0], 10);
+  const monthIdx = parseInt(parts[1], 10) - 1;
+  if (isNaN(year) || isNaN(monthIdx) || monthIdx < 0 || monthIdx > 11) return ym;
+  const dt = new Date(year, monthIdx, 1);
+  return ym + ' (' + dt.toLocaleString('en-US', { month: 'short', year: 'numeric' }) + ')';
+}
+function diffColorClass(val) {
+  const n = Number(val) || 0;
+  if (Math.abs(n) < 0.005) return 'credit';
+  return n < 0 ? 'debit' : '';
+}
+
+function renderHistory() {
+  const mode = document.getElementById('histViewMode')?.value || 'date';
+  const from = document.getElementById('histFrom')?.value || '';
+  const to = document.getElementById('histTo')?.value || '';
+
+  const filteredDates = Object.keys(entries)
+    .filter(d => (!from || d >= from) && (!to || d <= to))
+    .sort();
+
+  const sortedDates = sortDirs.hist === 'desc' ? [...filteredDates].reverse() : filteredDates;
+
+  let sumDiff = 0;
+  let sumAdj = 0;
+  let sumAdjDiff = 0;
+  filteredDates.forEach(d => {
+    const e = entries[d];
+    const diff = Number(e.diff) || 0;
+    const adj = Number(e.adjNet) || 0;
+    const adjDiff = e.adjDiff !== undefined ? (Number(e.adjDiff) || 0) : (diff + adj);
+    sumDiff += diff;
+    sumAdj += adj;
+    sumAdjDiff += adjDiff;
+  });
+
+  document.getElementById('hsTotalDiff').textContent = fmt(sumDiff);
+  document.getElementById('hsTotalDiff').className = 'val ' + diffColorClass(sumDiff);
+  document.getElementById('hsTotalAdj').textContent = fmt(sumAdj);
+  document.getElementById('hsTotalAdjDiff').textContent = fmt(sumAdjDiff);
+  document.getElementById('hsTotalAdjDiff').className = 'val ' + diffColorClass(sumAdjDiff);
+
+  const thead = document.getElementById('historyHead');
+  const tb = document.getElementById('historyBody');
+
+  if (mode === 'month') {
+    const monthMap = {};
+    filteredDates.forEach(d => {
+      const e = entries[d];
+      const ym = d.slice(0, 7);
+      if (!monthMap[ym]) {
+        monthMap[ym] = { ym, days: 0, compNet: 0, netSaleStar: 0, diff: 0, adjNet: 0, adjDiff: 0 };
+      }
+      const diff = Number(e.diff) || 0;
+      const adj = Number(e.adjNet) || 0;
+      const adjDiff = e.adjDiff !== undefined ? (Number(e.adjDiff) || 0) : (diff + adj);
+      monthMap[ym].days += 1;
+      monthMap[ym].compNet += Number(e.compNetSale) || 0;
+      monthMap[ym].netSaleStar += Number(e.sec4NetSale) || 0;
+      monthMap[ym].diff += diff;
+      monthMap[ym].adjNet += adj;
+      monthMap[ym].adjDiff += adjDiff;
+    });
+
+    const months = Object.keys(monthMap).sort();
+    const sortedMonths = sortDirs.hist === 'desc' ? [...months].reverse() : months;
+
+    document.getElementById('historyCount').textContent = sortedMonths.length + ' months';
+    document.getElementById('hsCountVal').textContent = sortedMonths.length + ' months';
+
+    thead.innerHTML = `<tr>
+      <th>Month</th>
+      <th class="num">Days</th>
+      <th class="num">Comp Net Sale</th>
+      <th class="num">Net Sale*</th>
+      <th class="num">Monthly Diff</th>
+      <th class="num">Monthly Adj Diff</th>
+    </tr>`;
+
+    if (!sortedMonths.length) {
+      tb.innerHTML = '<tr><td colspan="6" class="muted-empty">No entries in selected range.</td></tr>';
+      return;
+    }
+
+    tb.innerHTML = sortedMonths.map(ym => {
+      const m = monthMap[ym];
+      return `<tr>
+        <td><strong>${escapeHtml(formatMonthLabel(ym))}</strong></td>
+        <td class="num">${m.days}</td>
+        <td class="num">${fmt(m.compNet)}</td>
+        <td class="num">${fmt(m.netSaleStar)}</td>
+        <td class="num ${diffColorClass(m.diff)}"><strong>${fmt(m.diff)}</strong></td>
+        <td class="num ${diffColorClass(m.adjDiff)}"><strong>${fmt(m.adjDiff)}</strong></td>
+      </tr>`;
+    }).join('');
+    return;
+  }
+
+  document.getElementById('historyCount').textContent = sortedDates.length + ' entries';
+  document.getElementById('hsCountVal').textContent = sortedDates.length + ' entries';
+
+  thead.innerHTML = `<tr>
+    <th>Date</th>
+    <th class="num">Comp Net Sale</th>
+    <th class="num">Net Sale*</th>
+    <th class="num">Difference</th>
+    <th class="num">Adj Diff</th>
+    <th class="no-print">Actions</th>
+  </tr>`;
+
+  if (!sortedDates.length) {
+    tb.innerHTML = '<tr><td colspan="6" class="muted-empty">No entries in selected range.</td></tr>';
+    return;
+  }
+
+  tb.innerHTML = sortedDates.map(k => {
+    const e = entries[k];
+    const hasAdj = (e.adjustments && e.adjustments.length > 0);
+    const diff = Number(e.diff) || 0;
+    const adjDiff = e.adjDiff !== undefined ? (Number(e.adjDiff) || 0) : diff;
+    return `<tr>
+      <td><strong>${fmtDate(e.date)}</strong> ${hasAdj ? '<span class="badge badge-amber">Adj</span>' : ''}</td>
+      <td class="num">${fmt(e.compNetSale)}</td>
+      <td class="num">${fmt(e.sec4NetSale)}</td>
+      <td class="num ${diffColorClass(diff)}">${fmt(diff)}</td>
+      <td class="num ${diffColorClass(adjDiff)}">${fmt(adjDiff)}</td>
+      <td class="no-print">
+        <button class="btn btn-secondary btn-sm" onclick="switchTab('hisab'); loadEntryToForm('${e.date}')">Edit</button>
+        <button class="btn btn-danger" onclick="deleteEntry('${e.date}')">Del</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function setThisMonth(prefix) {
+  const now = new Date();
+  const y = now.getFullYear(), m = String(now.getMonth()+1).padStart(2,'0');
+  const last = new Date(y, now.getMonth()+1, 0).getDate();
+  setDateVal(prefix + 'From', `${y}-${m}-01`);
+  setDateVal(prefix + 'To', `${y}-${m}-${String(last).padStart(2,'0')}`);
+  prefix === 'stmt' ? renderCashStatement() : renderBankStatement();
+}
+function clearRange(prefix) {
+  setDateVal(prefix + 'From', '');
+  setDateVal(prefix + 'To', '');
+  prefix === 'stmt' ? renderCashStatement() : renderBankStatement();
+}
+function toggleSort(prefix) {
+  sortDirs[prefix] = sortDirs[prefix] === 'asc' ? 'desc' : 'asc';
+  prefix === 'stmt' ? renderCashStatement() : renderBankStatement();
+}
+
+function buildStatementRows(type) {
+  const from = document.getElementById(type === 'cash' ? 'stmtFrom' : 'bankFrom').value;
+  const to = document.getElementById(type === 'cash' ? 'stmtTo' : 'bankTo').value;
+  const open = parseFloat(document.getElementById(type === 'cash' ? 'openCashBal' : 'openBankBal').value) || 0;
+  const dateSet = new Set(Object.keys(entries));
+  if (type === 'bank') {
+    onlinePaymentsList.forEach(p => { if (p.date) dateSet.add(p.date); });
+  }
+  const dates = Array.from(dateSet).sort();
+  let bal = open, totC = 0, totD = 0;
+  const all = dates.map(d => {
+    const e = entries[d] || {};
+    let cred = 0, deb = 0, note = '';
+    if (type === 'cash') {
+      cred = Number(e.cashRemaining) || 0;
+      deb = Number(e.additionalCash) || 0;
+    } else {
+      cred = Number(e.onlineCollection) || 0;
+      const op = getOnlinePaymentsForDate(d);
+      deb = op.amount;
+      note = op.note;
+    }
+    if (from && d < from) { bal += cred - deb; return null; }
+    if (to && d > to) return null;
+    bal += cred - deb;
+    totC += cred; totD += deb;
+    return { date: d, cred, deb, note, bal };
+  }).filter(Boolean);
+  return { open, totC, totD, close: bal, rows: all };
+}
+
+function renderCashStatement() {
+  const res = buildStatementRows('cash');
+  document.getElementById('csOpen').textContent = fmt(res.open);
+  document.getElementById('csCred').textContent = fmt(res.totC);
+  document.getElementById('csDeb').textContent = fmt(res.totD);
+  document.getElementById('csClose').textContent = fmt(res.close);
+  const rows = sortDirs.stmt === 'desc' ? [...res.rows].reverse() : res.rows;
+  const tb = document.getElementById('stmtBody');
+  if (!rows.length) { tb.innerHTML = '<tr><td colspan="4" class="muted-empty">No entries in selected range.</td></tr>'; return; }
+  tb.innerHTML = rows.map(r => `<tr>
+    <td>${fmtDate(r.date)}</td>
+    <td class="num credit">${fmt(r.cred)}</td>
+    <td class="num debit">${fmt(r.deb)}</td>
+    <td class="num"><strong>${fmt(r.bal)}</strong></td>
+  </tr>`).join('');
+}
+
+function renderBankStatement() {
+  const res = buildStatementRows('bank');
+  document.getElementById('bkOpen').textContent = fmt(res.open);
+  document.getElementById('bkCred').textContent = fmt(res.totC);
+  document.getElementById('bkDeb').textContent = fmt(res.totD);
+  document.getElementById('bkClose').textContent = fmt(res.close);
+  const rows = sortDirs.bank === 'desc' ? [...res.rows].reverse() : res.rows;
+  const tb = document.getElementById('bankBody');
+  if (!rows.length) { tb.innerHTML = '<tr><td colspan="5" class="muted-empty">No entries in selected range.</td></tr>'; return; }
+  tb.innerHTML = rows.map(r => `<tr>
+    <td>${fmtDate(r.date)}</td>
+    <td class="num credit">${fmt(r.cred)}</td>
+    <td class="num debit">${fmt(r.deb)}</td>
+    <td>${escapeHtml(r.note)}</td>
+    <td class="num"><strong>${fmt(r.bal)}</strong></td>
+  </tr>`).join('');
+}
+
+function downloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+}
+function csvEsc(v) {
+  const s = String(v ?? '');
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+function exportFullCSV() {
+  const headers = [
+    'Date','Comp Net Sale (Sec 1)','Cash Remaining','Online Collection','Cash Payments','Other Add',
+    'Total (Sec 2)','Udhari Collection','Additional Cash (A)','Other Income','Net Cash Sale',
+    'Manual Net Credit Sale (Sec 3)','Net Sale*','Difference','Net Adjustment','Adjusted Difference',
+    'Adjustment Notes','Online Payments (Bank)','Online Payment Note'
+  ];
+  const lines = [headers.join(',')];
+  Object.keys(entries).sort().forEach(d => {
+    const e = entries[d];
+    const adjNotes = (e.adjustments || []).map(r => `${r.type==='deduct'?'-':'+'}${r.amount} (${r.note||''})`).join(' | ');
+    const op = getOnlinePaymentsForDate(d);
+    lines.push([
+      fmtDate(e.date), e.compNetSale, e.cashRemaining, e.onlineCollection, e.cashPayments, e.otherAdd,
+      e.sec3Total, e.udhariCollection, e.additionalCash, e.otherIncome, e.actualNetCashSale,
+      e.sec4CreditSale, e.sec4NetSale, e.diff, e.adjNet||0, e.adjDiff??e.diff,
+      adjNotes, op.amount, op.note
+    ].map(csvEsc).join(','));
+  });
+  downloadFile('daily_hisab_full.csv', lines.join('\n'), 'text/csv;charset=utf-8;');
+  toast('Exported daily_hisab_full.csv');
+}
+
+function exportCashStatementCSV() {
+  const res = buildStatementRows('cash');
+  const lines = ['Date,Credit (Cash Remaining),Debit (Additional Cash A),Running Balance'];
+  res.rows.forEach(r => lines.push([fmtDate(r.date), r.cred, r.deb, r.bal].map(csvEsc).join(',')));
+  downloadFile('cash_statement.csv', lines.join('\n'), 'text/csv;charset=utf-8;');
+  toast('Exported cash_statement.csv');
+}
+
+function exportBankStatementCSV() {
+  const res = buildStatementRows('bank');
+  const lines = ['Date,Credit (Online Collection),Debit (Online Payments),Note,Running Balance'];
+  res.rows.forEach(r => lines.push([fmtDate(r.date), r.cred, r.deb, r.note, r.bal].map(csvEsc).join(',')));
+  downloadFile('bank_statement.csv', lines.join('\n'), 'text/csv;charset=utf-8;');
+  toast('Exported bank_statement.csv');
+}
+
+function exportOnlinePaymentsCSV() {
+  const lines = ['Date,Amount,Note'];
+  onlinePaymentsList.forEach(p => lines.push([fmtDate(p.date), p.amount, p.note].map(csvEsc).join(',')));
+  downloadFile('online_payments.csv', lines.join('\n'), 'text/csv;charset=utf-8;');
+  toast('Exported online_payments.csv');
+}
+
+function exportCashPaymentsCSV() {
+  const lines = ['Date,Amount,Note'];
+  cashPayments.forEach(p => lines.push([fmtDate(p.date), p.amount, p.note].map(csvEsc).join(',')));
+  downloadFile('cash_payments.csv', lines.join('\n'), 'text/csv;charset=utf-8;');
+  toast('Exported cash_payments.csv');
+}
+
+function backupJSON() {
+  const payload = {
+    version: 3,
+    exportedAt: new Date().toISOString(),
+    balances: {
+      cash: parseFloat(document.getElementById('openCashBal').value) || 0,
+      bank: parseFloat(document.getElementById('openBankBal').value) || 0
+    },
+    entries,
+    cashPayments,
+    onlinePaymentsList
+  };
+  downloadFile('daily_hisab_backup_' + todayStr() + '.json', JSON.stringify(payload, null, 2), 'application/json');
+  toast('Backup downloaded ✓');
+}
+
+function restoreJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.entries) entries = data.entries;
+      if (Array.isArray(data.cashPayments)) cashPayments = data.cashPayments;
+      if (Array.isArray(data.onlinePaymentsList)) {
+        onlinePaymentsList = data.onlinePaymentsList;
+      } else {
+        onlinePaymentsList = [];
+        Object.keys(entries).sort().forEach(d => {
+          const item = entries[d];
+          if (item && (Number(item.onlinePayments) > 0 || (item.onlinePaymentNote && item.onlinePaymentNote.trim()))) {
+            onlinePaymentsList.push({ date: d, amount: Number(item.onlinePayments)||0, note: item.onlinePaymentNote||'' });
+          }
+        });
+      }
+      if (data.balances) {
+        document.getElementById('openCashBal').value = data.balances.cash || 0;
+        document.getElementById('openBankBal').value = data.balances.bank || 0;
+        saveBalances();
+      }
+      persistEntries();
+      persistCashPayments();
+      persistOnlinePayments();
+      renderOnlinePayRows();
+      renderCashPayRows();
+      loadEntryToForm(document.getElementById('entryDate').value || todayStr());
+      renderHistory();
+      renderCashStatement();
+      renderBankStatement();
+      toast('Backup restored successfully ✓');
+    } catch(err) {
+      alert('Invalid backup file.');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadStorage();
+  const t = todayStr();
+  setDateVal('entryDate', t);
+  loadEntryToForm(t);
+  renderOnlinePayRows();
+  renderCashPayRows();
+  recalc();
+  if (getDriveUrl()) { syncFromDrive(false); } else { setSyncStatus('', 'Drive Setup'); }
+});
+</script>
+</body>
+</html>
